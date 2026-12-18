@@ -1,0 +1,11 @@
+specVersion: "v1"
+serviceId: "v3myamanah-service"
+location: "us-east4"
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: "v3myamanah-database"
+      cloudSql:
+        instanceId: "v3myamanah-instance"
+connectorDirs: ["./connector"]

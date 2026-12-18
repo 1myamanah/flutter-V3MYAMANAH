@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="ora" x1="40" y1="220" x2="200" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7921F"/>
+      <stop offset="1" stop-color="#FFB44A"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ora)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 90 L120 52 L158 90"/>
+    <path d="M56 154 L120 90 L184 154"/>
+    <path d="M30 218 L120 128 L210 218"/>
+  </g>
+</svg>

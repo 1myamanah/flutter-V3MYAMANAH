@@ -1,0 +1,321 @@
+# SQL Connect schema generated from the local MySQL schema (v3myamanah).
+# MySQL enum columns map to String so legacy empty-string values stay valid.
+
+type Action @table(name: "action", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  tableName: String! @col(name: "table_name", dataType: "varchar(50)") @index
+  tableId: Int! @col(name: "table_id")
+  action: String! @col(name: "action", dataType: "varchar(50)")
+  dateReg: Timestamp! @col(name: "date_reg") @default(sql: "CURRENT_TIMESTAMP")
+  dateUser: Int! @col(name: "date_user") @index
+}
+
+type Activity @table(name: "activity", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  locality: Int! @col(name: "locality") @index
+  type: Int @col(name: "type") @index
+  refNo: String! @col(name: "ref_no", dataType: "varchar(50)")
+  status: String! @col(name: "status", dataType: "varchar(50)") @default(value: "WAITING") @index
+  name: String! @col(name: "name", dataType: "text")
+  dateStart: Timestamp! @col(name: "date_start") @index
+  dateEnd: Timestamp! @col(name: "date_end")
+  venue: String! @col(name: "venue", dataType: "text")
+  gmap: String! @col(name: "gmap", dataType: "text")
+  fees: Float! @col(name: "fees", dataType: "numeric(10,2)")
+  photo: String! @col(name: "photo", dataType: "varchar(50)") @default(value: "activity_photo.png")
+  regDate: Timestamp! @col(name: "reg_date") @default(sql: "CURRENT_TIMESTAMP")
+  regUser: Int! @col(name: "reg_user")
+}
+
+type ActivityAgenda @table(name: "activity_agenda", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  activity: Int! @col(name: "activity") @index
+  agenda: Int! @col(name: "agenda")
+  result: String @col(name: "result", dataType: "text")
+  pencadang: Int! @col(name: "pencadang") @default(value: 0)
+  penyokong: Int! @col(name: "penyokong") @default(value: 0)
+}
+
+type ActivityHadir @table(name: "activity_hadir", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  activity: Int! @col(name: "activity") @index
+  people: Int! @col(name: "people") @index
+  date: Timestamp! @col(name: "date") @default(sql: "CURRENT_TIMESTAMP")
+  feesRm: Float! @col(name: "fees_rm", dataType: "numeric(10,2)")
+  payRef: String @col(name: "pay_ref", dataType: "varchar(50)")
+  payMethod: String! @col(name: "pay_method", dataType: "varchar(50)")
+  status: String! @col(name: "status", dataType: "varchar(20)") @default(value: "HADIR")
+  excuse: String @col(name: "excuse", dataType: "varchar(500)")
+  regDate: Timestamp! @col(name: "reg_date") @default(sql: "CURRENT_TIMESTAMP")
+  regUser: Int! @col(name: "reg_user")
+}
+
+type ActivityPerwakilan @table(name: "activity_perwakilan", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  activityAgenda: Int! @col(name: "activity_agenda") @index
+  lokaliti: Int! @col(name: "lokaliti") @default(value: 0)
+  people: Int! @col(name: "people") @index
+  regUser: Int! @col(name: "reg_user") @default(value: 0)
+  regDate: Timestamp! @col(name: "reg_date") @default(sql: "CURRENT_TIMESTAMP")
+}
+
+type ActivityType @table(name: "activity_type", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  type: String! @col(name: "type", dataType: "varchar(50)")
+  iso: String! @col(name: "iso", dataType: "varchar(50)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+  dayCalmdown: Int @col(name: "day_calmdown")
+}
+
+type Aduan @table(name: "aduan", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  status: String! @col(name: "status", dataType: "varchar(50)") @index
+  urgency: String! @col(name: "urgency", dataType: "varchar(50)")
+  type: String! @col(name: "type", dataType: "varchar(50)")
+  refNo: String! @col(name: "ref_no", dataType: "varchar(50)")
+  user: Int! @col(name: "user") @index
+  pic: Int! @col(name: "pic") @index
+  date: Timestamp! @col(name: "date")
+  note: String! @col(name: "note", dataType: "text")
+}
+
+type AduanReply @table(name: "aduan_reply", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  aduan: Int! @col(name: "aduan") @index
+  user: Int! @col(name: "user")
+  date: Timestamp! @col(name: "date") @default(sql: "CURRENT_TIMESTAMP")
+  note: String! @col(name: "note", dataType: "text")
+}
+
+type Agenda @table(name: "agenda", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  activityType: Int! @col(name: "activity_type") @default(value: 0) @index
+  lokalitiType: Int! @col(name: "lokaliti_type") @default(value: 0) @index
+  title: String! @col(name: "title", dataType: "varchar(255)")
+  sort: Int! @col(name: "sort") @default(value: 0)
+  wajibCadangSokong: String! @col(name: "wajib_cadang_sokong", dataType: "varchar(50)") @default(value: "NO")
+  wajibPerwakilan: Int @col(name: "wajib_perwakilan")
+}
+
+type Attachment @table(name: "attachment", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  tableName: String! @col(name: "table_name", dataType: "varchar(50)") @index
+  tableId: Int! @col(name: "table_id")
+  user: Int! @col(name: "user")
+  date: Timestamp! @col(name: "date") @default(sql: "CURRENT_TIMESTAMP")
+  file: String! @col(name: "file", dataType: "text")
+  mime: String! @col(name: "mime", dataType: "varchar(50)")
+  size: Int64! @col(name: "size", dataType: "bigint")
+}
+
+type Fees @table(name: "fees", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  iso: String! @col(name: "iso", dataType: "varchar(50)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+  rm: Float! @col(name: "rm", dataType: "numeric(10,2)")
+}
+
+type FinanceAcc @table(name: "finance_acc", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  locality: Int! @col(name: "locality") @index
+  type: String! @col(name: "type", dataType: "varchar(50)")
+  accNo: String @col(name: "acc_no", dataType: "varchar(50)") @index
+  bank: String! @col(name: "bank", dataType: "varchar(50)")
+  regDate: Timestamp! @col(name: "reg_date") @default(sql: "CURRENT_TIMESTAMP")
+  regUser: Int! @col(name: "reg_user")
+}
+
+type FinanceTrans @table(name: "finance_trans", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  ope: String! @col(name: "ope", dataType: "varchar(50)")
+  type: Int! @col(name: "type") @index
+  acc: Int! @col(name: "acc") @index
+  transNo: String @col(name: "trans_no", dataType: "varchar(50)") @index
+  date: Timestamp! @col(name: "date")
+  rm: Float! @col(name: "rm", dataType: "numeric(10,2)")
+  note: String! @col(name: "note", dataType: "text")
+  regDate: Timestamp! @col(name: "reg_date") @default(sql: "CURRENT_TIMESTAMP")
+  regUser: Int! @col(name: "reg_user")
+}
+
+type FinanceType @table(name: "finance_type", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  ope: String! @col(name: "ope", dataType: "varchar(50)")
+  iso: String! @col(name: "iso", dataType: "varchar(50)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+}
+
+type Lokaliti @table(name: "lokaliti", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  type: Int! @col(name: "type") @index
+  parent: Int! @col(name: "parent") @index
+  rosRef: String! @col(name: "ros_ref", dataType: "varchar(50)") @index
+  name: String! @col(name: "name", dataType: "varchar(150)")
+  shortName: String @col(name: "2name", dataType: "varchar(50)")
+  tel: String @col(name: "tel", dataType: "varchar(50)")
+  email: String @col(name: "email", dataType: "varchar(50)")
+  address: String @col(name: "address", dataType: "text")
+}
+
+type LokalitiPeople @table(name: "lokaliti_people", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  status: String! @col(name: "status", dataType: "varchar(50)")
+  lokaliti: Int! @col(name: "lokaliti") @index
+  user: Int! @col(name: "user") @index
+  role: Int! @col(name: "role") @index
+  excuseTransfer: String @col(name: "excuse_transfer", dataType: "text")
+  dateApplyTransfer: Timestamp @col(name: "date_apply_transfer")
+  dateApproveTransfer: Timestamp @col(name: "date_approve_transfer")
+  excuseBerhenti: String! @col(name: "excuse_berhenti", dataType: "text")
+  dateApplyBerhenti: Timestamp @col(name: "date_apply_berhenti")
+  dateApproveBerhenti: Timestamp @col(name: "date_approve_berhenti")
+}
+
+type LokalitiType @table(name: "lokaliti_type", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+}
+
+type Noti @table(name: "noti", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  refNo: String! @col(name: "ref_no", dataType: "varchar(50)")
+  type: String! @col(name: "type", dataType: "varchar(50)")
+  title: String! @col(name: "title", dataType: "text")
+  note: String! @col(name: "note", dataType: "text")
+  regDate: Timestamp! @col(name: "reg_date") @default(sql: "CURRENT_TIMESTAMP")
+  regUser: Int! @col(name: "reg_user")
+}
+
+type NotiPush @table(name: "noti_push", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  user: Int! @col(name: "user") @index
+  noti: Int! @col(name: "noti")
+  title: String! @col(name: "title", dataType: "varchar(120)")
+  body: String! @col(name: "body", dataType: "varchar(255)")
+  queued: Timestamp! @col(name: "_queued") @default(sql: "CURRENT_TIMESTAMP")
+  delivered: Timestamp @col(name: "_delivered")
+}
+
+type NotiSend @table(name: "noti_send", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  noti: Int! @col(name: "noti") @index
+  user: Int! @col(name: "user") @index
+  sent: Timestamp! @col(name: "_sent") @default(sql: "CURRENT_TIMESTAMP")
+  read: Timestamp @col(name: "_read")
+}
+
+type Project @table(name: "project", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  live: String! @col(name: "_live", dataType: "varchar(50)")
+  iso: String! @col(name: "iso", dataType: "varchar(50)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+  version: String! @col(name: "version", dataType: "varchar(50)")
+  logo: String! @col(name: "logo", dataType: "varchar(50)")
+  ownerName: String! @col(name: "owner_name", dataType: "varchar(50)")
+  ownerRefNo: String! @col(name: "owner_ref_no", dataType: "varchar(50)")
+  ownerTel: String! @col(name: "owner_tel", dataType: "varchar(50)")
+  ownerEmail: String! @col(name: "owner_email", dataType: "varchar(50)")
+  ownerWeb: String! @col(name: "owner_web", dataType: "varchar(50)")
+  ownerAddress: String! @col(name: "owner_address", dataType: "text")
+  ownerLogo: String! @col(name: "owner_logo", dataType: "varchar(50)")
+  smtpHost: String! @col(name: "smtp_host", dataType: "varchar(50)")
+  smtpPort: String! @col(name: "smtp_port", dataType: "varchar(50)")
+  smtpEmail: String! @col(name: "smtp_email", dataType: "varchar(50)")
+  smtpPassw: String! @col(name: "smtp_passw", dataType: "varchar(50)")
+  ftpHost: String! @col(name: "ftp_host", dataType: "varchar(50)")
+  ftpPort: String! @col(name: "ftp_port", dataType: "varchar(50)")
+  ftpEncryption: String! @col(name: "ftp_encryption", dataType: "varchar(50)")
+  ftpUsername: String! @col(name: "ftp_username", dataType: "varchar(50)")
+  ftpPassw: String! @col(name: "ftp_passw", dataType: "varchar(50)")
+  dbHost: String! @col(name: "db_host", dataType: "varchar(50)")
+  dbName: String! @col(name: "db_name", dataType: "varchar(50)")
+  dbUser: String! @col(name: "db_user", dataType: "varchar(50)")
+  dbPassw: String! @col(name: "db_passw", dataType: "varchar(50)")
+  ivoterApiUrl: String! @col(name: "ivoter_api_url", dataType: "varchar(255)") @default(value: "")
+  ivoterApiKey: String! @col(name: "ivoter_api_key", dataType: "varchar(255)") @default(value: "")
+  sisAhliV1ApiUrl: String! @col(name: "sisAhliV1_api_url", dataType: "varchar(255)") @default(value: "")
+  sisAhliV1ApiKey: String! @col(name: "sisAhliV1_api_key", dataType: "varchar(255)") @default(value: "")
+  firebaseProjectId: String! @col(name: "firebase_project_id", dataType: "varchar(100)") @default(value: "")
+  firebaseApiKey: String! @col(name: "firebase_api_key", dataType: "varchar(255)") @default(value: "")
+  firebaseAuthDomain: String! @col(name: "firebase_auth_domain", dataType: "varchar(255)") @default(value: "")
+  firebaseAppId: String! @col(name: "firebase_app_id", dataType: "varchar(255)") @default(value: "")
+  firebaseSenderId: String! @col(name: "firebase_sender_id", dataType: "varchar(100)") @default(value: "")
+  firebaseMeasurementId: String! @col(name: "firebase_measurement_id", dataType: "varchar(100)") @default(value: "")
+  firebaseServiceAccount: String @col(name: "firebase_service_account", dataType: "text")
+  sqlconnectServiceId: String! @col(name: "sqlconnect_service_id", dataType: "varchar(100)") @default(value: "")
+  sqlconnectLocation: String! @col(name: "sqlconnect_location", dataType: "varchar(100)") @default(value: "")
+  sqlconnectInstanceId: String! @col(name: "sqlconnect_instance_id", dataType: "varchar(255)") @default(value: "")
+  sqlconnectDatabase: String! @col(name: "sqlconnect_database", dataType: "varchar(100)") @default(value: "")
+}
+
+type Role @table(name: "role", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  iso: String! @col(name: "iso", dataType: "varchar(50)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+  lokalitiType: Int! @col(name: "lokaliti_type")
+  qtyVacant: Int! @col(name: "qty_vacant")
+}
+
+type State @table(name: "state", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  code: String! @col(name: "code", dataType: "varchar(50)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+}
+
+type User @table(name: "user", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  status: String! @col(name: "status", dataType: "varchar(50)") @index
+  refNo: String! @col(name: "ref_no", dataType: "varchar(50)") @index
+  name: String! @col(name: "name", dataType: "varchar(150)")
+  type: String! @col(name: "type", dataType: "varchar(50)") @index
+  mykad: String! @col(name: "mykad", dataType: "varchar(50)") @index
+  email: String! @col(name: "email", dataType: "varchar(50)") @index
+  tel: String! @col(name: "tel", dataType: "varchar(50)")
+  passw: String! @col(name: "passw", dataType: "varchar(60)")
+  address: String! @col(name: "address", dataType: "text")
+  state: Int! @col(name: "state") @index
+  avatar: String! @col(name: "avatar", dataType: "varchar(50)")
+  faceImage: String @col(name: "face_image", dataType: "text")
+  faceDescriptor: String @col(name: "face_descriptor", dataType: "text")
+  faceRegisteredAt: Timestamp @col(name: "face_registered_at")
+  dateReg: Timestamp! @col(name: "date_reg") @default(sql: "CURRENT_TIMESTAMP")
+  dateApprove: Timestamp! @col(name: "date_approve")
+  approver: Int! @col(name: "approver")
+  firebaseUid: String! @col(name: "firebase_uid", dataType: "varchar(128)") @default(value: "") @index
+  emailVerifiedAt: Timestamp @col(name: "email_verified_at")
+  phoneVerifiedAt: Timestamp @col(name: "phone_verified_at")
+}
+
+type UserDuplicateMykad @table(name: "user_duplicate_mykad", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  status: String! @col(name: "status", dataType: "varchar(50)")
+  refNo: String! @col(name: "ref_no", dataType: "varchar(50)")
+  type: String! @col(name: "type", dataType: "varchar(50)")
+  mykad: String! @col(name: "mykad", dataType: "varchar(50)") @index
+  email: String! @col(name: "email", dataType: "varchar(50)")
+  tel: String! @col(name: "tel", dataType: "varchar(50)")
+  passw: String! @col(name: "passw", dataType: "varchar(60)")
+  name: String! @col(name: "name", dataType: "varchar(50)")
+  address: String! @col(name: "address", dataType: "text")
+  state: Int! @col(name: "state")
+  avatar: String! @col(name: "avatar", dataType: "varchar(50)")
+}
+
+type UserFees @table(name: "user_fees", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  status: String! @col(name: "status", dataType: "varchar(50)") @default(value: "WAITING") @index
+  user: Int! @col(name: "user") @index
+  fees: Int! @col(name: "fees")
+  date: Timestamp! @col(name: "date") @default(sql: "CURRENT_TIMESTAMP")
+  rm: Float! @col(name: "rm", dataType: "numeric(10,2)")
+  payRef: String @col(name: "pay_ref", dataType: "text")
+  method: String @col(name: "method", dataType: "varchar(50)")
+}
+
+type UserRedflag @table(name: "user_redflag", key: "id") {
+  id: Int! @col(name: "id", dataType: "serial")
+  mykad: String! @col(name: "mykad", dataType: "varchar(50)") @index
+  note: String! @col(name: "note", dataType: "text")
+  dateReg: Timestamp! @col(name: "date_reg") @default(sql: "CURRENT_TIMESTAMP")
+}
+

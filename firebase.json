@@ -1,0 +1,17 @@
+{
+  "dataconnect": {
+    "source": "dataconnect"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "MYAMANAH",
+        "supportEmail": "1myamanah@gmail.com",
+        "authorizedRedirectUris": [
+          "http://localhost:8099"
+        ]
+      }
+    }
+  }
+}
