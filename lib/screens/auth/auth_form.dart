@@ -1205,7 +1205,7 @@ class _AuthPanelState extends State<AuthPanel> {
       ),
       child: Row(
         children: [
-          _tabButton('Kata Laluan', 0),
+          _tabButton('E-Mail', 0),
           _tabButton('OTP Noti', 1),
           _tabButton('Scan Muka', 2),
         ],
